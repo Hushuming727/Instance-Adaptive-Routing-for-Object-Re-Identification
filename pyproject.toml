@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "icmr-router"
+version = "0.1.0"
+description = "Instance-adaptive routing for object re-identification with heterogeneous experts"
+requires-python = ">=3.10"
+dependencies = ["Pillow>=9.4"]
+
+[project.optional-dependencies]
+training = [
+    "datasets>=3.0",
+    "peft>=0.18",
+    "scipy>=1.10",
+    "sentence-transformers>=3.0",
+    "torch>=2.1",
+    "transformers>=4.57.3",
+    "trl>=0.27",
+]
+rag = [
+    "langchain-chroma>=0.2",
+    "langchain-core>=0.3",
+    "langchain-openai>=0.3",
+]
+blip = ["salesforce-lavis>=1.0.2"]
+gemini = ["langchain-google-genai>=2.0"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+icmr-sft = "icmr_router.training.sft:main"
+icmr-grpo = "icmr_router.training.grpo:main"
+icmr-evaluate = "icmr_router.evaluation.evaluate:main"
+icmr-rag = "icmr_router.rag.retriever:main"
+icmr-blip = "icmr_router.vision.blip2:main"
+icmr-gemini = "icmr_router.baselines.gemini_router:main"
+icmr-llava = "icmr_router.baselines.llava:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
